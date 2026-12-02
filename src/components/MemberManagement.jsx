@@ -5,7 +5,7 @@ import { useToast } from '@/hooks/use-toast';
 import PhoneInput from '@/components/PhoneInput';
 import { getUsers, setUserBlur, inviteUser } from '@/lib/apiClient';
 
-const INVITE_DEFAULTS = { name: '', instagram: '', phone: '', email: '', countryCode: '+57' };
+const INVITE_DEFAULTS = { name: '', instagram: '', phone: '', email: '', countryCode: '+1' };
 
 const MemberManagement = () => {
   const navigate = useNavigate();

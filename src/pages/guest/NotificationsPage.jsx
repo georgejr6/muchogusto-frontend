@@ -6,6 +6,7 @@ import GuestShell from '@/components/shell/GuestShell';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/contexts/AuthContext';
 import { useTranslation } from '@/lib/i18n.jsx';
+import { LANGUAGES } from '@/lib/i18n.jsx';
 import { getNotifications, getVapidKey, markNotificationsRead, updateNotificationPrefs } from '@/lib/apiClient';
 
 const urlBase64ToUint8Array = (b64) => {
@@ -157,7 +158,7 @@ const NotificationsPage = () => {
           <div className="flex items-center justify-between pt-1">
             <span className="text-xs text-muted-foreground">{t('not.lang')}</span>
             <div className="flex gap-1 rounded-full border border-border p-1">
-              {['es', 'en'].map((l) => (
+              {LANGUAGES.map(({ code: l }) => (
                 <button key={l} onClick={() => onLang(l)} className={`rounded-full px-3 py-1 text-xs uppercase ${language === l ? 'bg-primary text-primary-foreground' : 'text-muted-foreground'}`}>{l}</button>
               ))}
             </div>

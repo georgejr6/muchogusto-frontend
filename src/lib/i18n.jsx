@@ -1,6 +1,6 @@
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { guestEn, guestEs } from './i18nGuest';
+import { guestEn, guestEs, guestTh } from './i18nGuest';
 
 const translations = {
   es: {
@@ -473,23 +473,33 @@ const translations = {
   }
 };
 
-// v2 member app strings (Thai falls back to Spanish)
+// v2 member app strings. English is the default; anything missing in ES/TH falls back to English.
 Object.assign(translations.en, guestEn);
 Object.assign(translations.es, guestEs);
+Object.assign(translations.th, guestTh);
+
+export const LANGUAGES = [
+  { code: 'en', short: 'EN', label: 'English' },
+  { code: 'es', short: 'ES', label: 'Español' },
+  { code: 'th', short: 'TH', label: 'ไทย' },
+];
 
 const LanguageContext = createContext();
 
 export const LanguageProvider = ({ children }) => {
   const [language, setLanguage] = useState(() => {
-    return localStorage.getItem('app_language') || 'es'; // Default to Spanish
+    let saved = null;
+    try { saved = localStorage.getItem('app_language_v2'); } catch { /* private mode */ }
+    return translations[saved] ? saved : 'en'; // English first; launch market is the US
   });
 
   useEffect(() => {
-    localStorage.setItem('app_language', language);
+    try { localStorage.setItem('app_language_v2', language); } catch { /* ignore */ }
+    document.documentElement.lang = language;
   }, [language]);
 
   const t = (key) => {
-    return translations[language]?.[key] || translations['es'][key] || key;
+    return translations[language]?.[key] || translations.en[key] || key;
   };
 
   return (
