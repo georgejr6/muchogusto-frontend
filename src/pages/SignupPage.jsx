@@ -40,7 +40,7 @@ const SignupPage = () => {
     if (c) getInvitePreview(c).then(setPreview).catch(() => setPreview(null));
   }, [params.code, search]);
 
-  const [formData, setFormData] = useState({ name: '', instagram: '', phone: '', email: '', countryCode: '+57' });
+  const [formData, setFormData] = useState({ name: '', instagram: '', phone: '', email: '', countryCode: '+1' });
   const [errors, setErrors] = useState({});
   const [consent, setConsent] = useState(false);
 

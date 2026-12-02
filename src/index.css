@@ -3,15 +3,49 @@
 @tailwind utilities;
 
 @layer base {
+  /* Black / purple / gold. Every colour in the app comes from these tokens. */
+  :root {
+    --background: 270 35% 3%;        /* near-black with a purple cast */
+    --foreground: 40 33% 93%;        /* warm ivory */
+    --card: 268 30% 6%;
+    --card-foreground: 40 33% 93%;
+    --popover: 268 30% 6%;
+    --popover-foreground: 40 33% 93%;
+    --primary: 43 65% 55%;           /* gold #D4AF37 */
+    --primary-foreground: 270 40% 6%;
+    --secondary: 272 48% 28%;        /* royal purple */
+    --secondary-foreground: 40 33% 93%;
+    --accent: 270 28% 13%;
+    --accent-foreground: 40 33% 93%;
+    --muted: 270 20% 11%;
+    --muted-foreground: 268 10% 68%;
+    --border: 268 22% 18%;
+    --input: 270 28% 7%;
+    --ring: 43 65% 55%;
+    --destructive: 0 72% 48%;
+    --destructive-foreground: 40 33% 96%;
+    --mg-ok: 150 48% 52%;
+    --mg-rose: 345 70% 60%;
+    --mg-purple: 275 70% 58%;
+    --radius: 1rem;
+  }
   * { @apply border-border; }
   html { color-scheme: dark; }
   body {
     @apply bg-background text-foreground antialiased;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background-image: radial-gradient(60rem 30rem at 50% -10%, hsl(268 40% 16% / 0.55), transparent 70%);
+    background-image:
+      radial-gradient(55rem 28rem at 50% -8%, hsl(275 70% 40% / 0.30), transparent 70%),
+      radial-gradient(40rem 24rem at 100% 110%, hsl(43 65% 45% / 0.08), transparent 70%);
     background-attachment: fixed;
   }
   h1, h2, h3, .font-display { font-family: 'Fraunces', Georgia, serif; letter-spacing: -0.01em; }
+  /* Thai: Fraunces has no Thai glyphs, and tight leading / wide tracking clip tone marks. */
+  :lang(th) body, :lang(th) h1, :lang(th) h2, :lang(th) h3, :lang(th) .font-display { font-family: 'Noto Sans Thai', 'Inter', sans-serif; letter-spacing: 0; }
+  :lang(th) h1 { line-height: 1.35 !important; }
+  :lang(th) .mg-eyebrow { letter-spacing: 0.05em; }
+  :focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
   ::selection { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
 }
 
@@ -19,11 +53,15 @@
   /* ── New design system (mg-*) ───────────────────────────────────────── */
   .mg-card { @apply rounded-2xl border border-border bg-card/80 backdrop-blur-md; }
   .mg-card-hover { @apply transition-colors hover:border-primary/40; }
-  .mg-btn { @apply inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none hover:brightness-105; }
+  .mg-btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold tracking-wide text-primary-foreground transition active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none hover:brightness-110; background-image: linear-gradient(135deg, #f3dc8c 0%, #d4af37 45%, #a8822a 100%); box-shadow: 0 0 0 1px hsl(43 65% 55% / 0.35), 0 10px 30px -10px hsl(43 65% 55% / 0.45); }
+  .mg-gold { background-image: linear-gradient(120deg, #f6e3a1 0%, #d4af37 40%, #b88a2c 70%, #f1d885 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .mg-hairline { @apply h-px w-16 bg-gradient-to-r from-transparent via-primary/70 to-transparent; }
+  .mg-glow { box-shadow: 0 0 0 1px hsl(var(--primary) / 0.25), 0 30px 80px -30px hsl(var(--mg-purple) / 0.55); }
+  .mg-ticket { @apply relative overflow-hidden rounded-3xl border border-primary/30 bg-card/90 backdrop-blur-md; background-image: radial-gradient(30rem 14rem at 0% 0%, hsl(var(--mg-purple) / 0.22), transparent 70%); }
   .mg-btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-full border border-border bg-transparent px-6 py-3 text-sm font-medium text-foreground transition active:scale-[0.97] hover:bg-accent disabled:opacity-50; }
   .mg-input { @apply w-full rounded-xl border border-border bg-input px-4 py-3 text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/60 focus:ring-2 focus:ring-primary/20; }
   .mg-chip { @apply inline-flex items-center gap-1.5 rounded-full border border-border bg-accent/60 px-3 py-1 text-xs text-muted-foreground; }
-  .mg-eyebrow { @apply text-[11px] font-medium uppercase tracking-[0.18em] text-primary/80; }
+  .mg-eyebrow { @apply text-[11px] font-medium uppercase tracking-[0.32em] text-primary/90; }
   .mg-page { @apply mx-auto w-full max-w-2xl px-4 pb-28 pt-6 sm:px-6; }
   .mg-page-wide { @apply mx-auto w-full max-w-5xl px-4 pb-28 pt-6 sm:px-6; }
   .mg-verified { @apply inline-flex items-center gap-1 rounded-full bg-[hsl(var(--mg-ok)/0.15)] px-2 py-0.5 text-[11px] font-medium text-[hsl(var(--mg-ok))]; }
